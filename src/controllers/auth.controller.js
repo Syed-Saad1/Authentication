@@ -15,6 +15,7 @@ import {
   updatePasswordSchema,
   verifyOtpSchema,
 } from "@/validations/auth.validation";
+import { unstable_rethrow } from "next/navigation";
 import { clearAuthCookie, getAuthToken, setAuthCookie } from "@/utils/cookie";
 import { verifyEmail } from "@/services/auth.service";
 import { resendOTP } from "@/services/auth.service";
@@ -556,6 +557,7 @@ export async function getMeController() {
         { status: 401 },
       );
     }
+    unstable_rethrow(error);
 
     console.error("Get current user error:", error);
 
