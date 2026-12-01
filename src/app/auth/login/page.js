@@ -1,11 +1,20 @@
 import AuthFlow from "@/components/auth/AuthFlow";
 
-export default async function LoginPage({ searchParams }) {
-  const query = searchParams ? await searchParams : {};
+import { Suspense } from "react";
+
+export default function LoginPage({ searchParams }) {
   return (
-    <AuthFlow
-      mode="login"
-      initialEmail={typeof query.email === "string" ? query.email : ""}
-    />
+    <Suspense fallback={<div>Loading...</div>}>
+      <LoginContent searchParams={searchParams} />
+    </Suspense>
   );
+}
+
+async function LoginContent({ searchParams }) {
+  const query = searchParams ? await searchParams : {};
+
+  <AuthFlow
+    mode="login"
+    initialEmail={typeof query.email === "string" ? query.email : ""}
+  />;
 }
